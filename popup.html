@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Gemini 模型与授权助手</title>
+  <style>
+    body { width: 310px; margin: 16px; font: 14px/1.5 system-ui, sans-serif; color-scheme: light dark; }
+    h1 { font-size: 17px; margin: 0 0 12px; }
+    label { display: block; margin: 10px 0; }
+    input[type="text"], select { display: block; width: 100%; box-sizing: border-box; padding: 5px; font: inherit; }
+    p { margin: 8px 0; }
+    button { padding: 4px 12px; font: inherit; }
+    output { margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Gemini 模型与授权助手</h1>
+  <p id="diagnostics">正在检查当前标签页…</p>
+  <form>
+    <label><input id="enabled" type="checkbox"> 自动切换模型</label>
+    <label>模型名称
+      <input id="model" type="text" maxlength="80" required placeholder="Neon">
+    </label>
+    <label>思考级别
+      <select id="effort">
+        <option value="">仅匹配模型</option>
+        <option value="low">低 · Low</option>
+        <option value="medium">中 · Medium</option>
+        <option value="high">高 · High</option>
+        <option value="xhigh">超高 · XHigh</option>
+      </select>
+    </label>
+    <label><input id="autoAllow" type="checkbox"> 自动点击「始终允许」</label>
+    <label>授权卡片上的应用名
+      <input id="app" type="text" maxlength="120" placeholder="GemLatch" aria-describedby="app-help">
+    </label>
+    <p id="app-help">按卡片中的独立名称匹配。启用后，Gemini 可保存该应用对应操作的授权。</p>
+    <button type="submit" disabled>保存</button><output role="status"></output>
+  </form>
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

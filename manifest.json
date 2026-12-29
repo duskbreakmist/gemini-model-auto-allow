@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini 模型与授权助手",
+  "version": "1.0.3",
+  "description": "保持指定模型和思考级别，并为已配置的 Gemini 应用处理「始终允许」。",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["settings.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
